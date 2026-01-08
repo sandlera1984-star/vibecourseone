@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deep Personalized Mood Image Analysis</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>Deep Personalized Mood Image Analysis</h1>
+        <p class="app__subtitle">
+          Describe your feelings or choose a mood to generate a calming, personalized image.
+        </p>
+      </header>
+
+      <section class="app__input">
+        <label class="sr-only" for="mood-input">Describe your mood</label>
+        <div class="input-row">
+          <input
+            id="mood-input"
+            type="text"
+            placeholder="Type how you feel right now..."
+            autocomplete="off"
+          />
+          <button id="generate-button" type="button">Generate Image</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="app__moods">
+        <h2>Basic Mood Tracking</h2>
+        <div class="mood-buttons">
+          <button class="mood-button" data-mood="Happy">Happy</button>
+          <button class="mood-button" data-mood="Sad">Sad</button>
+          <button class="mood-button" data-mood="Angry">Angry</button>
+          <button class="mood-button" data-mood="Calm">Calm</button>
+          <button class="mood-button" data-mood="Anxious">Anxious</button>
+          <button class="mood-button" data-mood="Grateful">Grateful</button>
+        </div>
+      </section>
+
+      <section class="app__current">
+        <h2>Current Mood Image</h2>
+        <div class="image-frame">
+          <img id="current-image" alt="Your generated mood will appear here." />
+          <div class="image-placeholder" id="image-placeholder">
+            Your generated mood image will appear here.
+          </div>
+        </div>
+        <p id="current-caption" class="caption"></p>
+      </section>
+
+      <section class="app__history">
+        <h2>Mood History</h2>
+        <div id="history" class="history-grid"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
